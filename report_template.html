@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信读书个人文字账单 — 精神侧写报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #F5F0E8;
+    color: #2C2416;
+    font-family: "Noto Serif SC", "LXGW WenKai", "Source Han Serif SC", serif;
+    line-height: 1.9;
+    letter-spacing: 0.03em;
+    -webkit-font-smoothing: antialiased;
+    padding: 3rem 1.5rem;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Typography */
+  h1 {
+    font-family: "Noto Serif SC", serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #1A1208;
+    margin-top: 2.5rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  h2 {
+    font-family: "Noto Serif SC", serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1A1208;
+    margin-top: 2rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  h3 {
+    font-family: "Noto Serif SC", serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #2C2416;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    text-align: justify;
+  }
+
+  .subtitle {
+    font-family: "Lora", "EB Garamond", serif;
+    font-size: 0.9rem;
+    color: #8B7355;
+    font-style: italic;
+    margin-bottom: 2rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 2rem 0 3rem;
+    border-bottom: 1px solid #D4C5A9;
+    margin-bottom: 3rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  header .meta {
+    font-size: 0.85rem;
+    color: #8B7355;
+    margin-top: 0.5rem;
+  }
+
+  /* Page dividers */
+  .page-divider {
+    text-align: center;
+    color: #D4C5A9;
+    font-size: 1.2rem;
+    letter-spacing: 0.5em;
+    margin: 3rem 0;
+    user-select: none;
+  }
+
+  /* Data table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.85rem;
+  }
+
+  .data-table th {
+    background: #EBE3D3;
+    color: #1A1208;
+    font-weight: 600;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #D4C5A9;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  .data-table td {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid #D4C5A9;
+    text-align: center;
+  }
+
+  .data-table tr:nth-child(even) td {
+    background: rgba(235, 227, 211, 0.3);
+  }
+
+  .data-table .extreme-high {
+    background: rgba(107, 66, 38, 0.08) !important;
+  }
+
+  .data-table .extreme-low {
+    background: rgba(139, 115, 85, 0.06) !important;
+  }
+
+  /* Highlight quotes */
+  blockquote.highlight {
+    margin: 1.2rem 0;
+    padding: 1rem 1.2rem;
+    border-left: 2px solid #8B7355;
+    background: rgba(212, 197, 169, 0.15);
+    font-style: normal;
+  }
+
+  blockquote.highlight .highlight-text {
+    font-size: 0.95rem;
+    color: #2C2416;
+    margin-bottom: 0.3rem;
+    text-align: left;
+  }
+
+  blockquote.highlight .highlight-source {
+    font-size: 0.8rem;
+    color: #8B7355;
+    text-align: right;
+    font-style: italic;
+  }
+
+  /* User annotations */
+  blockquote.annotation {
+    margin: 1rem 0 0.5rem 1.5rem;
+    padding: 0.6rem 1rem;
+    border-left: 2px solid #D4C5A9;
+    background: rgba(212, 197, 169, 0.1);
+  }
+
+  blockquote.annotation .annotation-text {
+    font-size: 0.9rem;
+    color: #6B4226;
+    margin-bottom: 0.2rem;
+  }
+
+  blockquote.annotation .annotation-source {
+    font-size: 0.75rem;
+    color: #8B7355;
+    text-align: right;
+  }
+
+  /* Accent blocks (epitaph, obi, dialogue) */
+  .accent-block {
+    border-left: 2px solid #6B4226;
+    padding: 1.5em;
+    margin: 2em auto;
+    max-width: 85%;
+    text-align: center;
+    font-size: 1.05rem;
+    color: #1A1208;
+  }
+
+  .accent-block.wide {
+    max-width: 95%;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  /* Detective inference */
+  .inference {
+    font-size: 0.9rem;
+    color: #6B4226;
+    font-style: italic;
+    margin: 0.5rem 0 1.5rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid #D4C5A9;
+  }
+
+  /* Keywords */
+  .keyword {
+    color: #6B4226;
+    font-weight: 500;
+  }
+
+  /* Core word section */
+  .core-word {
+    margin: 1.5rem 0;
+  }
+
+  .core-word h3 .keyword-label {
+    font-size: 0.8rem;
+    color: #8B7355;
+    font-weight: 400;
+    margin-left: 0.5rem;
+  }
+
+  /* Blind spot / wall */
+  .layer {
+    margin: 1.5rem 0;
+    padding-left: 0;
+  }
+
+  .layer-label {
+    font-size: 0.8rem;
+    color: #8B7355;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+
+  /* Section numbering */
+  .section-num {
+    font-family: "Lora", "EB Garamond", serif;
+    color: #8B7355;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+  }
+
+  /* Book entry */
+  .book-entry {
+    margin: 2rem 0;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dotted #D4C5A9;
+  }
+
+  .book-entry:last-child {
+    border-bottom: none;
+  }
+
+  .book-entry .book-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1A1208;
+  }
+
+  .book-entry .book-author {
+    font-size: 0.85rem;
+    color: #8B7355;
+    margin-bottom: 1rem;
+  }
+
+  .book-entry .door-reason {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    color: #6B4226;
+    font-style: italic;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 3rem 0 1rem;
+    border-top: 1px solid #D4C5A9;
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: #8B7355;
+  }
+
+  footer p {
+    text-align: center;
+    margin-bottom: 0.3rem;
+  }
+
+  /* Writer dialogue */
+  .dialogue {
+    margin: 1.5rem 0;
+  }
+
+  .dialogue .speaker {
+    font-weight: 600;
+    color: #1A1208;
+    font-size: 0.9rem;
+  }
+
+  .dialogue .line {
+    margin: 0.3rem 0 0.3rem 1rem;
+    font-size: 0.9rem;
+    color: #2C2416;
+  }
+
+  .dialogue .silence {
+    margin: 0.5rem 0;
+    text-align: center;
+    color: #8B7355;
+    font-style: italic;
+    font-size: 0.85rem;
+  }
+
+  /* Stat highlights */
+  .stat-highlight {
+    font-weight: 600;
+    color: #1A1208;
+  }
+
+  /* Print */
+  @media print {
+    body {
+      background: white;
+      color: #000;
+      padding: 0;
+    }
+    .page-divider {
+      page-break-after: always;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>微信读书个人文字账单</h1>
+    <p class="subtitle">一份关于时间、盲区与执念的精神侧写报告</p>
+    <p class="meta">基于微信读书全量数据生成 · <!--GEN_DATE--></p>
+    <p class="meta">统计范围：<!--DATE_RANGE--></p>
+  </header>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page" id="page1">
+    <h1>第一页：流水账</h1>
+    <p class="subtitle">数字是最诚实的证人</p>
+
+    <!-- Section 1: Monthly data table + extreme months -->
+    <h2>一、你这些年，水往哪里流了</h2>
+    <!--TABLE_PLACEHOLDER-->
+    <!--EXTREME_MONTHS_PLACEHOLDER-->
+
+    <!-- Section 2: Top 3 books -->
+    <h2>二、在哪几扇门前，你站得最久</h2>
+    <!--TOP_BOOKS_PLACEHOLDER-->
+
+    <!-- Section 3: Core words -->
+    <h2>三、你书里反复出现的那个词，是你的伤口还是你的出口</h2>
+    <!--CORE_WORDS_PLACEHOLDER-->
+  </div>
+
+  <div class="page-divider">* * *</div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page" id="page2">
+    <h1>第二页：你是谁</h1>
+    <p class="subtitle">AI 读完了你的书，它说它认识你了</p>
+
+    <!-- Section 1: Reading personality type -->
+    <h2>一、给你的阅读方式起一个名字</h2>
+    <!--PERSONALITY_TYPE_PLACEHOLDER-->
+
+    <!-- Section 2: Writer match -->
+    <h2>二、在所有写过字的人里，谁和你是一种动物</h2>
+    <!--WRITER_MATCH_PLACEHOLDER-->
+
+    <!-- Section 3: Highlight behavior analysis -->
+    <h2>三、你在书页边缘留下的，是爪印还是求救信</h2>
+    <!--HIGHLIGHT_ANALYSIS_PLACEHOLDER-->
+
+    <!-- Section 4: Book metaphor -->
+    <h2>四、如果你是一本书，你会在哪种人的床头落灰</h2>
+    <!--BOOK_METAPHOR_PLACEHOLDER-->
+  </div>
+
+  <div class="page-divider">* * *</div>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page" id="page3">
+    <h1>第三页：你不敢看的那面墙</h1>
+    <p class="subtitle">认知体检，建议独自阅读</p>
+
+    <!-- Section 1: Late night reading -->
+    <h2>一、深夜翻书的那个你，在逃离什么</h2>
+    <!--LATE_NIGHT_PLACEHOLDER-->
+
+    <!-- Section 2: The unanswerable question -->
+    <h2>二、你一直在渡的那条河</h2>
+    <!--RIVER_QUESTION_PLACEHOLDER-->
+
+    <!-- Section 3: Knowledge blind spots -->
+    <h2>三、你的地图上，有多少地方还是一片空白</h2>
+    <!--BLIND_SPOTS_PLACEHOLDER-->
+  </div>
+
+  <div class="page-divider">* * *</div>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page" id="page4">
+    <h1>第四页：最后的话</h1>
+    <p class="subtitle">报告到这里结束，但有些事没有结束</p>
+
+    <!-- Section 1: Best annotation -->
+    <h2>一、你在某个深夜写下的那句话，你知道它有多重吗</h2>
+    <!--BEST_ANNOTATION_PLACEHOLDER-->
+
+    <!-- Section 2: Writer dialogue -->
+    <h2>二、如果他们都读过你这条批注</h2>
+    <!--WRITER_DIALOGUE_PLACEHOLDER-->
+
+    <!-- Section 3: Epitaph -->
+    <h2>三、你走过那么多别人造的房间，最后留在哪里</h2>
+    <!--EPITAPH_PLACEHOLDER-->
+  </div>
+
+  <footer>
+    <p>本报告由 AI 基于微信读书全量数据生成。</p>
+    <p>数据来源：微信读书 · 生成时间：<!--GEN_DATETIME--></p>
+  </footer>
+
+</div>
+</body>
+</html>
